@@ -1,0 +1,10 @@
+{
+  "name": "kimi-for-outlook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kimi AI Outlook 加载项：AI 回复邮件、创建会议、邮件模板、签名生成",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "deploy": "vercel --prod"
+  }
+}

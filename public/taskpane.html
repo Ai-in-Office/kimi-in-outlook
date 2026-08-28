@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimi for Outlook</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="logo">K</span><span>Kimi <em>for Outlook</em></span></div>
+    <span class="mode-badge" id="modeBadge">…</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="assistant">✨ 助手</button>
+    <button class="tab" data-tab="templates">📋 模板</button>
+    <button class="tab" data-tab="signature">✍️ 签名</button>
+    <button class="tab" data-tab="settings">⚙️ 设置</button>
+  </nav>
+
+  <!-- ============ 助手 ============ -->
+  <section id="panel-assistant" class="panel active">
+    <div class="context-card" id="contextCard">
+      <div class="ctx-title" id="ctxSubject">正在读取当前邮件…</div>
+      <div class="ctx-meta" id="ctxMeta"></div>
+    </div>
+
+    <div class="quick-actions">
+      <button class="chip" id="btnReply">✉️ 回复邮件</button>
+      <button class="chip" id="btnMeeting">📅 创建会议</button>
+      <button class="chip" id="btnSummarize">📝 总结要点</button>
+      <button class="chip" id="btnPolish">✨ 润色正文</button>
+    </div>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="composer">
+      <textarea id="chatInput" rows="2" placeholder="输入指令，例如：帮我礼貌地拒绝这个会议邀请"></textarea>
+      <button id="btnSend" class="btn-primary" title="发送">➤</button>
+    </div>
+  </section>
+
+  <!-- ============ 模板 ============ -->
+  <section id="panel-templates" class="panel">
+    <p class="panel-tip">撰写模式下插入到正文光标处；阅读模式下自动打开预填内容的回复窗口。AI 模板会结合当前邮件内容生成。</p>
+    <div class="tpl-list" id="tplList"></div>
+    <div class="tpl-editor">
+      <div class="tpl-editor-title">➕ 新建模板</div>
+      <input id="tplName" type="text" placeholder="模板名称，如：会议纪要" />
+      <select id="tplType">
+        <option value="static">静态模板（直接插入内容）</option>
+        <option value="ai">AI 模板（按提示词生成后插入）</option>
+      </select>
+      <textarea id="tplContent" rows="5" placeholder="静态模板：填写要插入的正文内容&#10;AI 模板：填写提示词，如「根据当前邮件写一份会议纪要」"></textarea>
+      <button class="btn-primary block" id="btnSaveTpl">保存模板</button>
+    </div>
+  </section>
+
+  <!-- ============ 签名 ============ -->
+  <section id="panel-signature" class="panel">
+    <p class="panel-tip">填写信息生成 HTML 签名；撰写模式下插入正文，阅读模式下自动打开回复窗口。</p>
+    <div class="sig-form">
+      <input id="sigName" type="text" placeholder="姓名 *" />
+      <input id="sigTitle" type="text" placeholder="职位" />
+      <input id="sigCompany" type="text" placeholder="公司 / 部门" />
+      <input id="sigPhone" type="text" placeholder="电话" />
+      <input id="sigEmail" type="text" placeholder="邮箱" />
+      <input id="sigSite" type="text" placeholder="网站 / 其他" />
+      <select id="sigStyle">
+        <option value="simple">简约风格</option>
+        <option value="biz">商务风格</option>
+        <option value="warm">活力风格</option>
+      </select>
+      <button class="btn-secondary block" id="btnGenSig">生成预览</button>
+      <div class="sig-preview" id="sigPreview"><span class="placeholder">签名预览将显示在这里</span></div>
+      <button class="btn-primary block" id="btnInsertSig">插入到正文</button>
+    </div>
+  </section>
+
+  <!-- ============ 设置 ============ -->
+  <section id="panel-settings" class="panel">
+    <div class="settings-form">
+      <label>API Key（可选）
+        <input id="setApiKey" type="password" placeholder="留空则使用服务器配置的 Key" autocomplete="off" />
+      </label>
+      <p class="field-hint">仅保存在本机浏览器；留空时使用 Vercel 环境变量 MOONSHOT_API_KEY。</p>
+      <label>模型
+        <input id="setModel" type="text" placeholder="kimi-k2-0905-preview" />
+      </label>
+      <label>API 地址（OpenAI 兼容）
+        <input id="setBaseUrl" type="text" placeholder="https://api.moonshot.cn/v1" />
+      </label>
+      <label>我的身份（用于署名与语气）
+        <input id="setPersona" type="text" placeholder="例如：张三，某某公司产品总监" />
+      </label>
+      <label>默认语气
+        <select id="setTone">
+          <option value="professional">专业正式</option>
+          <option value="friendly">友好自然</option>
+          <option value="concise">简短直接</option>
+        </select>
+      </label>
+      <button class="btn-primary block" id="btnSaveSettings">保存设置</button>
+      <div class="settings-status" id="settingsStatus"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="taskpane.js"></script>
+</body>
+</html>

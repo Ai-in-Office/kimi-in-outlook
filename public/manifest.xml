@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+  xsi:type="MailApp">
+
+  <Id>89574d9f-f1e4-4da9-a9b2-a116eb7fd532</Id>
+  <Version>1.0.0.2</Version>
+  <ProviderName>Kimi</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="Kimi for Outlook"/>
+  <Description DefaultValue="Kimi AI 邮件助手：智能回复邮件、创建会议、邮件模板与签名生成，直接插入当前邮件。"/>
+  <IconUrl DefaultValue="https://kimi-for-outlook.vercel.app/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://kimi-for-outlook.vercel.app/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://kimi-for-outlook.vercel.app/taskpane.html"/>
+  <AppDomains>
+    <AppDomain>https://kimi-for-outlook.vercel.app</AppDomain>
+    <AppDomain>https://api.moonshot.cn</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.6"/>
+    </Sets>
+  </Requirements>
+
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://kimi-for-outlook.vercel.app/taskpane.html"/>
+        <RequestedHeight>450</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://kimi-for-outlook.vercel.app/taskpane.html"/>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="ReadOrEdit"/>
+    <Rule xsi:type="ItemIs" ItemType="Appointment" FormType="ReadOrEdit"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.6">
+        <bt:Set Name="Mailbox" MinVersion="1.6"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="kfo.read.group">
+                <Label resid="kfo.groupLabel"/>
+                <Control xsi:type="Button" id="kfo.read.open">
+                  <Label resid="kfo.openLabel"/>
+                  <Supertip>
+                    <Title resid="kfo.openLabel"/>
+                    <Description resid="kfo.openDesc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="kfo.icon16"/>
+                    <bt:Image size="32" resid="kfo.icon32"/>
+                    <bt:Image size="80" resid="kfo.icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="kfo.taskpaneUrl"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="kfo.compose.group">
+                <Label resid="kfo.groupLabel"/>
+                <Control xsi:type="Button" id="kfo.compose.open">
+                  <Label resid="kfo.openLabel"/>
+                  <Supertip>
+                    <Title resid="kfo.openLabel"/>
+                    <Description resid="kfo.openDesc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="kfo.icon16"/>
+                    <bt:Image size="32" resid="kfo.icon32"/>
+                    <bt:Image size="80" resid="kfo.icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="kfo.taskpaneUrl"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="kfo.icon16" DefaultValue="https://kimi-for-outlook.vercel.app/assets/icon-16.png"/>
+        <bt:Image id="kfo.icon32" DefaultValue="https://kimi-for-outlook.vercel.app/assets/icon-32.png"/>
+        <bt:Image id="kfo.icon80" DefaultValue="https://kimi-for-outlook.vercel.app/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="kfo.taskpaneUrl" DefaultValue="https://kimi-for-outlook.vercel.app/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="kfo.groupLabel" DefaultValue="Kimi AI"/>
+        <bt:String id="kfo.openLabel" DefaultValue="Kimi 助手"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="kfo.openDesc" DefaultValue="打开 Kimi AI 邮件助手：回复邮件、创建会议、模板与签名"/>
+      </bt:LongStrings>
+    </Resources>
+
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.6">
+          <bt:Set Name="Mailbox" MinVersion="1.6"/>
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <DesktopFormFactor>
+            <ExtensionPoint xsi:type="MessageReadCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="kfo.read.group">
+                  <Label resid="kfo.groupLabel"/>
+                  <Control xsi:type="Button" id="kfo.read.open">
+                    <Label resid="kfo.openLabel"/>
+                    <Supertip>
+                      <Title resid="kfo.openLabel"/>
+                      <Description resid="kfo.openDesc"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="kfo.icon16"/>
+                      <bt:Image size="32" resid="kfo.icon32"/>
+                      <bt:Image size="80" resid="kfo.icon80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="kfo.taskpaneUrl"/>
+                      <SupportsPinning>true</SupportsPinning>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+
+            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="kfo.compose.group">
+                  <Label resid="kfo.groupLabel"/>
+                  <Control xsi:type="Button" id="kfo.compose.open">
+                    <Label resid="kfo.openLabel"/>
+                    <Supertip>
+                      <Title resid="kfo.openLabel"/>
+                      <Description resid="kfo.openDesc"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="kfo.icon16"/>
+                      <bt:Image size="32" resid="kfo.icon32"/>
+                      <bt:Image size="80" resid="kfo.icon80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="kfo.taskpaneUrl"/>
+                      <SupportsPinning>true</SupportsPinning>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="kfo.icon16" DefaultValue="https://kimi-for-outlook.vercel.app/assets/icon-16.png"/>
+          <bt:Image id="kfo.icon32" DefaultValue="https://kimi-for-outlook.vercel.app/assets/icon-32.png"/>
+          <bt:Image id="kfo.icon80" DefaultValue="https://kimi-for-outlook.vercel.app/assets/icon-80.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="kfo.taskpaneUrl" DefaultValue="https://kimi-for-outlook.vercel.app/taskpane.html"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="kfo.groupLabel" DefaultValue="Kimi AI"/>
+          <bt:String id="kfo.openLabel" DefaultValue="Kimi 助手"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="kfo.openDesc" DefaultValue="打开 Kimi AI 邮件助手：回复邮件、创建会议、模板与签名"/>
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>
